@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-store" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <title>Pulse Chat | Ephemeral</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="noise-overlay"></div>
+
+    <main class="shell">
+      <aside class="panel controls">
+        <h1>Pulse Chat</h1>
+        <p class="subhead">Mobile-first secure chat with live-only messages and one-time file links.</p>
+
+        <form id="auth-form" class="stack">
+          <label for="username">Username</label>
+          <input id="username" name="username" maxlength="24" minlength="3" required autocomplete="username" />
+
+          <label for="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            minlength="8"
+            maxlength="72"
+            required
+            autocomplete="current-password"
+          />
+
+          <div class="button-row">
+            <button type="submit" data-auth-action="register">Register</button>
+            <button type="submit" data-auth-action="login">Login</button>
+          </div>
+        </form>
+
+        <button id="logout-button" type="button" class="ghost-button">Logout</button>
+        <div id="auth-state" class="status-pill offline">Signed out</div>
+
+        <form id="connect-form" class="stack room-stack">
+          <label for="room">Room</label>
+          <input id="room" name="room" maxlength="32" required />
+          <button id="connect-button" type="submit" disabled>Connect</button>
+        </form>
+
+        <div id="connection-state" class="status-pill offline">Offline</div>
+
+        <dl class="meta">
+          <div>
+            <dt>Mode</dt>
+            <dd>Ephemeral Only</dd>
+          </div>
+          <div>
+            <dt>Subprotocol</dt>
+            <dd id="subprotocol-value">-</dd>
+          </div>
+          <div>
+            <dt>Session</dt>
+            <dd id="session-value">-</dd>
+          </div>
+        </dl>
+
+        <p class="privacy-note">
+          Screenshot blocking is not fully possible in browsers. Privacy shield and anti-copy protections are enabled.
+        </p>
+      </aside>
+
+      <section class="panel chat-panel">
+        <header class="chat-head">
+          <div>
+            <h2 id="room-label">#general</h2>
+            <p id="online-count">0 online</p>
+          </div>
+          <ul id="online-users" class="online-users"></ul>
+        </header>
+
+        <section id="timeline" class="timeline" aria-live="polite"></section>
+        <div id="privacy-shield" class="privacy-shield hidden">
+          <p>Privacy shield active. Return to this tab to continue.</p>
+        </div>
+        <p id="typing-indicator" class="typing-indicator"></p>
+
+        <form id="file-form" class="file-share">
+          <input id="file-input" type="file" disabled />
+          <button id="file-send-button" type="submit" disabled>Send One-Time File</button>
+        </form>
+
+        <form id="message-form" class="compose">
+          <input
+            id="message-input"
+            name="message"
+            maxlength="1500"
+            placeholder="Type an ephemeral message..."
+            disabled
+            autocomplete="off"
+          />
+          <button id="send-button" type="submit" disabled>Send</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
